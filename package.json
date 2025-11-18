@@ -1,0 +1,48 @@
+{
+  "name": "ai-rekomendasi-diet-personal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:seed": "ts-node --compiler-options {\\\"module\\\":\\\"commonjs\\\"} src/lib/db/seed.ts",
+    "db:sync": "ts-node --compiler-options {\\\"module\\\":\\\"commonjs\\\"} -e \"require('./src/lib/db/models').sequelize.sync({ force: false }).then(() => { console.log('Database synced'); process.exit(0); })\"",
+    "db:reset": "ts-node --compiler-options {\\\"module\\\":\\\"commonjs\\\"} -e \"require('./src/lib/db/models').sequelize.sync({ force: true }).then(() => { console.log('Database reset'); process.exit(0); })\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.69.0",
+    "@hookform/resolvers": "^5.2.2",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.554.0",
+    "next": "16.0.3",
+    "next-auth": "^5.0.0-beta.30",
+    "pg": "^8.16.3",
+    "pg-hstore": "^2.3.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-hook-form": "^7.66.1",
+    "recharts": "^3.4.1",
+    "sequelize": "^6.37.7",
+    "tailwind-merge": "^3.4.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.3",
+    "sequelize-cli": "^6.6.3",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5"
+  }
+}
